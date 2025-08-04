@@ -1,8 +1,10 @@
 [Unit]
 Description=Greenboot Rollback Mechanism
-After=systemd-update-done.service greenboot-healthcheck.service
+After=greenboot-healthcheck.service
+Before=systemd-update-done.service
 OnFailureJobMode=fail
-Requisite=systemd-update-done.service
+ConditionNeedsUpdate=|/etc
+ConditionNeedsUpdate=|/var
 
 [Service]
 Type=oneshot
